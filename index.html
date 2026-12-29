@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d91">
+<title>זוהר | מורת נהיגה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  :root{ --navy:#0b2e6f; --blue:#1565d8; --sky:#5ec8f2; --ice:#eaf7ff; }
+  *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{
+    font-family:'Rubik',Arial,sans-serif; color:var(--navy);
+    min-height:100vh; min-height:100dvh;
+    background:linear-gradient(165deg,var(--navy) 0%,var(--blue) 45%,var(--sky) 100%);
+    display:flex; justify-content:center; align-items:center;
+    padding:24px 18px calc(24px + env(safe-area-inset-bottom));
+  }
+  main{ width:100%; max-width:420px; text-align:center; }
+
+  .card{
+    background:#fff; border-radius:28px; padding:0 20px 24px;
+    box-shadow:0 20px 50px rgba(4,22,60,.35); margin-top:52px;
+  }
+  .lamed{
+    width:104px; height:104px; margin:0 auto; position:relative; top:-52px; margin-bottom:-38px;
+    border-radius:50%; background:linear-gradient(145deg,var(--sky),var(--blue));
+    border:6px solid #fff; display:grid; place-items:center;
+    box-shadow:0 8px 20px rgba(21,101,216,.35);
+  }
+  .lamed span{ color:#fff; font-size:64px; font-weight:800; line-height:1; }
+
+  h1{ font-size:3rem; font-weight:800; line-height:1.05; }
+  h2{ font-size:1.35rem; font-weight:500; color:var(--blue); margin-top:4px; }
+  .badge{
+    display:inline-block; margin-top:14px; padding:8px 22px; border-radius:50px;
+    background:var(--ice); border:1.5px solid var(--sky); font-weight:700; font-size:1.05rem;
+  }
+
+  /* כביש מקווקו */
+  .road{
+    height:14px; border-radius:8px; margin:22px 0; background:var(--navy);
+    display:flex; align-items:center; overflow:hidden;
+  }
+  .road::before{
+    content:""; flex:1; height:2px;
+    background:repeating-linear-gradient(90deg,#fff 0 16px,transparent 16px 28px);
+    animation:drive 1s linear infinite;
+  }
+  @keyframes drive{ to{ background-position:-28px 0; } }
+
+  .ask{ font-size:1.02rem; line-height:1.6; margin-bottom:18px; }
+  .ask strong{ display:block; font-size:1.2rem; }
+  .stars{ color:#ffb400; font-size:1.5rem; letter-spacing:4px; margin-bottom:6px; }
+
+  .btn{
+    display:flex; align-items:center; gap:14px; width:100%;
+    padding:14px 16px; margin-top:12px; border-radius:18px;
+    text-decoration:none; text-align:right; color:var(--navy);
+    background:var(--ice); border:1.5px solid #c6e8fb;
+    transition:transform .15s;
+  }
+  .btn:active{ transform:scale(.96); }
+  .btn .icon{
+    width:46px; height:46px; flex:none; border-radius:14px; background:#fff;
+    display:grid; place-items:center; font-size:1.5rem; color:var(--blue);
+  }
+  .btn .text{ flex:1; }
+  .btn b{ display:block; font-size:1.1rem; }
+  .btn small{ font-size:.85rem; opacity:.75; }
+  .btn .arrow{ font-size:.9rem; opacity:.6; }
+  .btn.primary{
+    background:linear-gradient(135deg,var(--blue),var(--navy));
+    border:0; color:#fff; box-shadow:0 8px 20px rgba(21,101,216,.4);
+  }
+
+  footer{ color:#fff; margin-top:18px; font-size:.95rem; font-weight:500; }
+
+  body{ align-items:safe center; padding:clamp(12px,4vw,24px) clamp(10px,4.5vw,18px) calc(clamp(12px,4vw,24px) + env(safe-area-inset-bottom)); }
+  h1{ font-size:clamp(2.3rem,12vw,3rem); }
+  h2{ font-size:clamp(1.1rem,5.5vw,1.35rem); }
+  .card{ padding-inline:clamp(12px,5vw,20px); }
+  .btn{ gap:clamp(8px,3.5vw,14px); padding-inline:clamp(10px,4vw,16px); }
+  .btn .text{ min-width:0; }
+  .btn b{ font-size:clamp(.95rem,4.6vw,1.1rem); }
+
+  @media (max-width:340px){
+    .btn .arrow{ display:none; }
+    .btn .icon{ width:40px; height:40px; font-size:1.3rem; }
+  }
+  @media (max-height:740px){
+    .card{ margin-top:44px; padding-bottom:16px; }
+    .lamed{ width:88px; height:88px; top:-44px; margin-bottom:-34px; }
+    .lamed span{ font-size:52px; }
+    .badge{ margin-top:8px; padding:5px 18px; }
+    .road{ margin:12px 0; height:10px; }
+    .stars{ display:none; }
+    .ask{ margin-bottom:6px; line-height:1.4; }
+    .btn{ margin-top:8px; padding-block:9px; }
+    footer{ margin-top:10px; }
+  }
+  @media (min-width:768px) and (min-height:900px){
+    main{ max-width:460px; }
+  }
+  .credit{ color:#fff; margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,.35); font-size:.9rem; }
+  .credit a{ display:inline-block; margin-top:6px; padding:6px 16px; border-radius:50px; background:#fff; color:var(--navy); font-weight:700; text-decoration:none; }
+  @media (prefers-reduced-motion:reduce){ .road::before{ animation:none; } }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="card">
+    <div class="lamed" aria-hidden="true">
+      <span>ל</span>
+    </div>
+
+    <h1>זוהר</h1>
+    <h2>מורת נהיגה</h2>
+    <div class="badge">אוטומט + ידני</div>
+
+    <div class="road" aria-hidden="true"></div>
+
+    <div class="stars" aria-hidden="true">★★★★★</div>
+    <p class="ask">
+      <strong>נהניתם מהשיעורים?</strong>
+      אשמח מאוד לביקורת קצרה בגוגל 💙<br>ולעוקב באינסטגרם ובפייסבוק
+    </p>
+
+    <a class="btn primary" data-link="google">
+      <span class="icon"><i class="fa-brands fa-google"></i></span>
+      <span class="text"><b>כתבו לי ביקורת בגוגל</b><small>לוקח פחות מדקה</small></span>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </a>
+    <a class="btn" data-link="instagram">
+      <span class="icon"><i class="fa-brands fa-instagram"></i></span>
+      <span class="text"><b>עקבו באינסטגרם</b><small>טיפים ורגעים מהדרך</small></span>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </a>
+    <a class="btn" data-link="facebook">
+      <span class="icon"><i class="fa-brands fa-facebook-f"></i></span>
+      <span class="text"><b>עקבו בפייסבוק</b><small>עדכונים והצלחות בטסט</small></span>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </a>
+  </div>
+
+  <footer>תודה ונסיעה בטוחה! 🚗</footer>
+  <div class="credit">
+    המודל והאתר נבנה ע"י ישראל
+    <a href="tel:0584990152"><i class="fa-solid fa-phone"></i> <bdi dir="ltr">058-499-0152</bdi></a>
+  </div>
+</main>
+
+<script>
+  const LINKS = {
+    google:    "https://share.google/pqiLHvUemng6T2Tta",
+    instagram: "https://www.instagram.com/zohar_cn/",
+    facebook:  "https://www.facebook.com/p/%D7%96%D7%95%D7%94%D7%A8-%D7%9E%D7%95%D7%A8%D7%AA-%D7%A0%D7%94%D7%99%D7%92%D7%94-100090659921514/"
+  };
+
+  document.querySelectorAll("[data-link]").forEach(a => {
+    const url = LINKS[a.dataset.link];
+    a.href = url;
+    a.addEventListener("click", e => {
+      if (url.includes("YOUR_")) {
+        e.preventDefault();
+        alert("עדיין לא הוגדר קישור");
+      }
+    });
+  });
+</script>
+</body>
+</html>
